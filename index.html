@@ -297,12 +297,12 @@ header.solid .brand .logo .ring{fill:var(--teal)}
 .loader-in .logo .ring{fill:var(--mint)}
 @media (max-width:760px){.brand .logo{width:118px}header.solid .brand .logo{width:96px}}
 
-/* v7: abertura no celular com o vídeo inteiro, centralizado e sem zoom */
+/* v8: celular com vídeo de fundo na tela toda, quadro inteiro e sem zoom (vídeo vertical próprio) */
 @media (max-width:760px){
-  .hero{background:#06302b;padding-top:calc(88px + 52.7vw + 14px);align-items:flex-start;min-height:0}
-  .hero::before{display:none}
-  .hero-bg{inset:88px 0 auto;aspect-ratio:1920/1012;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 74%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 74%,transparent)}
-  .hero-bg video{object-fit:contain}
+  .hero{background:#1d1512;padding-top:62vw;align-items:flex-end}
+  .hero::before{background:linear-gradient(to bottom,rgba(5,32,29,.45) 0,rgba(5,32,29,.05) 20vw,rgba(5,32,29,.1) 48vw,rgba(5,32,29,.6) 78vw,rgba(5,32,29,.82) 100%)}
+  .hero-bg{inset:0}
+  .hero-bg video{object-fit:cover;object-position:top}
   .hero-in{padding-bottom:56px;gap:2rem}
   .hero .eyebrow{font-size:.66rem;letter-spacing:.08em;white-space:nowrap}
   .hero h1{font-size:clamp(2.8rem,16vw,6rem);margin:.9rem 0 1.1rem}
@@ -342,12 +342,13 @@ header.solid .brand .logo .ring{fill:var(--teal)}
 <main>
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-bg"><video id="heroVideo" poster="assets/hero-poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true"><source src="assets/hero-mobile.mp4?v=2" type="video/mp4" media="(max-width:760px)"><source src="assets/hero.mp4" type="video/mp4"></video></div>
+  <div class="hero-bg"><video id="heroVideo" poster="assets/hero-poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true"><source src="assets/hero-mobile.mp4?v=5" type="video/mp4" media="(max-width:760px)"><source src="assets/hero.mp4" type="video/mp4"></video></div>
   <script>
   /* Início automático da abertura; se o aparelho bloquear (ex.: economia de bateria), inicia no primeiro toque ou rolagem */
   (function(){
     var v=document.getElementById('heroVideo'),ev=['touchstart','touchend','pointerdown','click','scroll','keydown'];
     v.muted=v.defaultMuted=true;
+    if(innerWidth<=760)v.poster='assets/hero-poster-mobile.jpg';
     function go(){if(!v.paused)return;var p=v.play();if(p&&p.catch)p.catch(function(){})}
     function off(){ev.forEach(function(e){removeEventListener(e,go,true)})}
     ev.forEach(function(e){addEventListener(e,go,{capture:true,passive:true})});
