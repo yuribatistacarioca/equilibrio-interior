@@ -296,6 +296,19 @@ header.solid .brand .logo .ring{fill:var(--teal)}
 .loader-in .logo{display:block;width:220px;margin:0 auto 1rem;color:#fff}
 .loader-in .logo .ring{fill:var(--mint)}
 @media (max-width:760px){.brand .logo{width:118px}header.solid .brand .logo{width:96px}}
+
+/* v7: abertura no celular com o vídeo inteiro, centralizado e sem zoom */
+@media (max-width:760px){
+  .hero{background:#06302b;padding-top:calc(88px + 52.7vw + 14px);align-items:flex-start;min-height:0}
+  .hero::before{display:none}
+  .hero-bg{inset:88px 0 auto;aspect-ratio:1920/1012;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 74%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 74%,transparent)}
+  .hero-bg video{object-fit:contain}
+  .hero-in{padding-bottom:56px;gap:2rem}
+  .hero .eyebrow{font-size:.66rem;letter-spacing:.08em;white-space:nowrap}
+  .hero h1{font-size:clamp(2.8rem,16vw,6rem);margin:.9rem 0 1.1rem}
+  .hero .ctas{margin-top:1.6rem}
+}
+@media (max-width:365px){.hero .eyebrow{white-space:normal}}
 </style>
 </head>
 <body>
@@ -329,7 +342,7 @@ header.solid .brand .logo .ring{fill:var(--teal)}
 <main>
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-bg"><video id="heroVideo" poster="assets/hero-poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true"><source src="assets/hero-mobile.mp4" type="video/mp4" media="(max-width:760px)"><source src="assets/hero.mp4" type="video/mp4"></video></div>
+  <div class="hero-bg"><video id="heroVideo" poster="assets/hero-poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true"><source src="assets/hero-mobile.mp4?v=2" type="video/mp4" media="(max-width:760px)"><source src="assets/hero.mp4" type="video/mp4"></video></div>
   <script>
   /* Início automático da abertura; se o aparelho bloquear (ex.: economia de bateria), inicia no primeiro toque ou rolagem */
   (function(){
@@ -648,13 +661,13 @@ gsap.timeline({defaults:{ease:'power4.out'}})
   .from('.loader-in',{y:20,opacity:0,duration:.7})
   .to('.loader-in',{opacity:0,duration:.4,delay:.3})
   .to(loader,{clipPath:'inset(0 0 100% 0)',duration:1.1,ease:'expo.inOut'},'-=.1')
-  .from('.hero-bg',{scale:1.2,duration:2.4,ease:'expo.out'},'-=.8')
+  .from('.hero-bg',{scale:innerWidth>760?1.2:1,duration:2.4,ease:'expo.out'},'-=.8')
   .from('.hero h1 .line>span',{yPercent:110,duration:1.2,stagger:.09},'-=2')
   .from('.h-fade',{y:24,opacity:0,duration:1,stagger:.1},'-=.9')
   .from('header',{y:-30,opacity:0,duration:.8},'-=.9')
   .add(()=>loader.remove());
 
-gsap.to('.hero-bg',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+if(innerWidth>760)gsap.to('.hero-bg',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 gsap.to('.hero-in',{y:-80,opacity:.15,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 gsap.to('.manifesto .w',{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:'#manifesto',start:'top 80%',end:'bottom 45%',scrub:true}});
 document.querySelectorAll('.reveal-h').forEach(h=>gsap.from(h.querySelectorAll('.line>span'),{yPercent:110,duration:1.1,stagger:.1,ease:'power4.out',scrollTrigger:{trigger:h,start:'top 88%'}}));
