@@ -22,7 +22,7 @@
   --display:'Fraunces',Georgia,serif;--body:'DM Sans',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto}
+html{overflow-anchor:none}html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto}
 body{font-family:var(--body);color:var(--ink);background:var(--sand);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 img,video{display:block;max-width:100%}
@@ -623,7 +623,19 @@ addEventListener('scroll',()=>{const y=scrollY;header.classList.toggle('solid',y
 
 /* Terapias */
 const items=[...document.querySelectorAll('.th-item')],figs=[...document.querySelectorAll('.th-visual figure')];
-const pick=i=>{items.forEach((el,k)=>{el.classList.toggle('on',k===i);el.querySelector('.th-row').setAttribute('aria-expanded',k===i)});figs.forEach((f,k)=>f.classList.toggle('on',k===i));setTimeout(()=>window.ScrollTrigger&&ScrollTrigger.refresh(),650)};
+/* O item clicado fica parado na tela: o anterior recolhe na hora, a rolagem compensa, e o novo abre só para baixo */
+const pick=i=>{
+  const el=items[i],row=el.querySelector('.th-row'),was=el.classList.contains('on');
+  const set=(e,v)=>{e.classList.toggle('on',v);e.querySelector('.th-row').setAttribute('aria-expanded',v)};
+  if(was){set(el,false)}else{
+    const y=row.getBoundingClientRect().top;
+    items.forEach((o,k)=>{if(k<i&&o.classList.contains('on')){const b=o.querySelector('.th-body');b.style.transition='none';set(o,false);b.offsetHeight;requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.transition=''))}else if(k!==i)set(o,false)});
+    const d=row.getBoundingClientRect().top-y;
+    if(d){const to=scrollY+d;scrollTo({top:to,behavior:'instant'});if(lenis)lenis.scrollTo(to,{immediate:true,force:true})}
+    set(el,true);
+    figs.forEach((f,k)=>f.classList.toggle('on',k===i));
+  }
+  setTimeout(()=>window.ScrollTrigger&&ScrollTrigger.refresh(),650)};
 items.forEach((el,i)=>el.querySelector('.th-row').addEventListener('click',()=>pick(i)));
 
 /* Carrossel */
