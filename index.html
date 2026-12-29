@@ -329,7 +329,22 @@ header.solid .brand .logo .ring{fill:var(--teal)}
 <main>
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-bg"><video src="assets/hero.mp4" poster="assets/hero-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video></div>
+  <div class="hero-bg"><video id="heroVideo" poster="assets/hero-poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true"><source src="assets/hero-mobile.mp4" type="video/mp4" media="(max-width:760px)"><source src="assets/hero.mp4" type="video/mp4"></video></div>
+  <script>
+  /* Início automático da abertura; se o aparelho bloquear (ex.: economia de bateria), inicia no primeiro toque ou rolagem */
+  (function(){
+    var v=document.getElementById('heroVideo'),ev=['touchstart','touchend','pointerdown','click','scroll','keydown'];
+    v.muted=v.defaultMuted=true;
+    function go(){if(!v.paused)return;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+    function off(){ev.forEach(function(e){removeEventListener(e,go,true)})}
+    ev.forEach(function(e){addEventListener(e,go,{capture:true,passive:true})});
+    v.addEventListener('playing',off);
+    v.addEventListener('loadeddata',go);v.addEventListener('canplay',go);
+    addEventListener('load',go);addEventListener('pageshow',go);
+    document.addEventListener('visibilitychange',function(){if(!document.hidden)go()});
+    go();
+  })();
+  </script>
   <div class="wrap hero-in">
     <div>
       <span class="eyebrow h-fade">Quiropraxia · Acupuntura · Terapias naturais</span>
